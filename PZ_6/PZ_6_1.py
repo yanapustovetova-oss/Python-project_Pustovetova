@@ -1,33 +1,36 @@
-#Дан список размера N и целые числа K и L (1 < K < L < N). Найти среднее арифметическое элементов списка с номерами от K
+#Дан список размера N и целые числа K и L (1 < K < L < N). Найти среднее арифметическое элементов
+# списка с номерами от K
 # до L включительно.
+
+
 import random
 
-mylist = []
 
-def sum_list(n, k, l):
-    print(f"Введите {n} целых чисел (каждое с новой строки):")
-    for i in range(n):
-        number = int(input())
-        mylist.append(number)
-
-    print(f"Исходный список: {mylist}")
+def find_average(arr, k, l):
+    total_sum = 0
+    count = 0
 
 
-    result = sum(mylist[k - 1:l])
+    for i in range(k - 1, l):
+        total_sum += arr[i]
+        count += 1
 
-    print(f"Результат (сумма с {k}-го по {l}-й): {result}")
+    return total_sum / count
 
 
-try:
-    n = int(input("Введите размер списка N: "))
-    if n <= 2:
-        print("Ошибка: Размер списка должен быть больше 2.")
-    else:
-        k = int(input("Введите число K: "))
-        l = int(input("Введите число L: "))
-        if k <= 1 or l >= n or k >= l:
-            print("Ошибка: Должно выполняться условие 1 < K < L < N.")
-        else:
-            sum_list(n, k, l)
-except ValueError:
-    print("Ошибка: Пожалуйста, вводите только целые числа.")
+
+N = int(input("Введите размер списка N (N > 3): "))
+K = int(input("Введите начальный номер K: "))
+L = int(input("Введите конечный номер L: "))
+
+
+if 1 < K < L < N:
+
+    numbers = [random.randint(1, 50) for _ in range(N)]
+
+    result = find_average(numbers, K, L)
+
+    print("\nСгенерированный список:", numbers)
+    print(f"Среднее арифметическое элементов с {K}-го по {L}-й: {result:.2f}")
+else:
+    print("Ошибка: числа должны строго соответствовать условию 1 < K < L < N.")
