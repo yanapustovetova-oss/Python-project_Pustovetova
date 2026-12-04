@@ -4,16 +4,14 @@
 
 n = int(input("Введите размер списка N: "))
 
-
 numbers = []
 for i in range(n):
     num = int(input("Введите число: "))
     numbers.append(num)
 
+k = int(input("Введите K: "))
+l = int(input("Введите L: "))
 
-max_count = 0
-for x in numbers:
-    if numbers.count(x) > max_count:
-        max_count = numbers.count(x)
+result_sum = sum(numbers[k - 1 : l])
 
-print("Максимальное количество одинаковых элементов:", max_count)
+print("Сумма элементов:", result_sum)
